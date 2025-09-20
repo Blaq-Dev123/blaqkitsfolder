@@ -208,6 +208,8 @@ body {
   align-items: center;
   transition: background-color 0.3s ease;
   position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .service-item:hover {
@@ -224,13 +226,6 @@ body {
   cursor: pointer;
   font-weight: 600;
   transition: background-color 0.3s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.service-item:hover button.add-to-cart {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 .service-item button.add-to-cart:hover {
@@ -406,5 +401,4 @@ body {
   background-color: #cc0000;
 }
 
-/* MEDIA QUERY FOR IPHONE AND SMALL
-
+/* You can add responsive styling here */
