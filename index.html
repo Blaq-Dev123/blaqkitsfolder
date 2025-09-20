@@ -66,31 +66,31 @@
       <ul class="services-list">
         <li class="service-item">
           Custom Football Kits
-          <button class="add-to-cart" data-item="Custom Football Kits">Add to Cart</button>
+          <button class="add-to-cart" data-item="Custom Football Kits">Add to Cart <span class="item-count"></span></button>
         </li>
         <li class="service-item">
           Team Jerseys
-          <button class="add-to-cart" data-item="Team Jerseys">Add to Cart</button>
+          <button class="add-to-cart" data-item="Team Jerseys">Add to Cart <span class="item-count"></span></button>
         </li>
         <li class="service-item">
           Training Kits & Bibs
-          <button class="add-to-cart" data-item="Training Kits & Bibs">Add to Cart</button>
+          <button class="add-to-cart" data-item="Training Kits & Bibs">Add to Cart <span class="item-count"></span></button>
         </li>
         <li class="service-item">
           Goalkeeper Gloves
-          <button class="add-to-cart" data-item="Goalkeeper Gloves">Add to Cart</button>
+          <button class="add-to-cart" data-item="Goalkeeper Gloves">Add to Cart <span class="item-count"></span></button>
         </li>
         <li class="service-item">
           Cones & Training Equipment
-          <button class="add-to-cart" data-item="Cones & Training Equipment">Add to Cart</button>
+          <button class="add-to-cart" data-item="Cones & Training Equipment">Add to Cart <span class="item-count"></span></button>
         </li>
         <li class="service-item">
           Socks & Shin Guards
-          <button class="add-to-cart" data-item="Socks & Shin Guards">Add to Cart</button>
+          <button class="add-to-cart" data-item="Socks & Shin Guards">Add to Cart <span class="item-count"></span></button>
         </li>
         <li class="service-item">
           Shorts
-          <button class="add-to-cart" data-item="Shorts">Add to Cart</button>
+          <button class="add-to-cart" data-item="Shorts">Add to Cart <span class="item-count"></span></button>
         </li>
       </ul>
     </div>
@@ -146,12 +146,12 @@
   <!-- CART SIDEBAR -->
   <div id="cartSidebar" class="cart-sidebar">
     <h3>Your Cart</h3>
+    <button id="closeCart" class="btn ghost">Close</button>
     <ul id="cartItems"></ul>
     <button id="checkoutBtn" class="btn primary">Checkout by Email</button>
     <a id="whatsappCheckout" href="#" target="_blank" class="btn whatsapp-btn">💬 Text on WhatsApp</a>
-    <button id="closeCart" class="btn ghost">Close</button>
   </div>
- 
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
@@ -179,7 +179,22 @@
           cart[item] = 1;
         }
         renderCart();
+        updateItemCount(btn, cart[item]);
       });
+    });
+
+    // Update the count next to the button
+    function updateItemCount(button, count) {
+      const countSpan = button.querySelector('.item-count');
+      countSpan.textContent = count > 0 ? `(${count})` : '';
+    }
+
+    // Initialize counts on page load
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      const item = btn.dataset.item;
+      if (cart[item]) {
+        updateItemCount(btn, cart[item]);
+      }
     });
 
     // Render cart with quantities and remove button
@@ -213,11 +228,21 @@
             delete cart[item];
           }
           renderCart();
+          updateAllCounts();
         });
 
         li.appendChild(itemName);
         li.appendChild(removeBtn);
         cartItems.appendChild(li);
+      });
+    }
+
+    // Update all item counts on buttons after removal
+    function updateAllCounts() {
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        const item = btn.dataset.item;
+        const count = cart[item] || 0;
+        updateItemCount(btn, count);
       });
     }
 
@@ -249,4 +274,6 @@
 
 </body>
 
-</html>[]
+</html>
+
+
